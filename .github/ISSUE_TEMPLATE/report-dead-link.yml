@@ -1,0 +1,19 @@
+name: Report a dead or stale entry
+description: Something in the list is broken, archived or abandoned
+title: "Remove: "
+labels: ["stale-entry"]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      placeholder: "[Name](https://github.com/owner/repo)"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      placeholder: 404, archived, no longer works on Omarchy 4, superseded by ...
+    validations:
+      required: true

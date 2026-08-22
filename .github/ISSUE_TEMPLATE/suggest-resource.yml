@@ -1,0 +1,52 @@
+name: Suggest a resource
+description: Propose a theme, plugin, tool or article for the list
+title: "Add: "
+labels: ["suggestion"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: One-sentence description
+      description: How it would read in the list.
+      placeholder: Media controls for the Omarchy bar with album art and playback buttons.
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Section
+      options:
+        - Shell Plugins
+        - Themes
+        - Applications and Tools
+        - Ports and Derivatives
+        - Dotfiles and Rices
+        - Articles
+        - Videos
+        - Community
+        - Other / new section
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It is specific to Omarchy, not generic Hyprland or Arch tooling.
+          required: true
+        - label: It works on the current Omarchy release.
+          required: true
+        - label: It is public, licensed and documented.
+          required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Screenshots, context, or why it earns a spot.
