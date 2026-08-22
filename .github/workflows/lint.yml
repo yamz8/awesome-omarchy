@@ -24,8 +24,10 @@ jobs:
           # branch, so they cannot be satisfied from a pull request branch — they
           # are reported as warnings here. Everything else fails the build.
           npx awesome-lint 2>&1 | tee lint.log || true
-          if grep '✖' lint.log | grep -qv 'remark-lint:awesome-github'; then
-            echo "::error::awesome-lint found errors in README.md"
+          # Match on rule names rather than the status symbol: awesome-lint
+          # prints ✖ or ✗ for its summary line depending on the terminal.
+          if grep 'remark-lint:' lint.log | grep -qv 'remark-lint:awesome-github'; then
+            echo "::error::awesome-lint found problems in README.md"
             exit 1
           fi
           if grep -q 'remark-lint:awesome-github' lint.log; then
