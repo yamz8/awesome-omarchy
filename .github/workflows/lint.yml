@@ -15,8 +15,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npx awesome-lint
+          node-version: 24
+      - name: Lint README
+        run: |
+          # awesome-lint checks the README and, separately, repository metadata:
+          # a description, the "awesome" and "awesome-list" topics, and a license
+          # GitHub can detect. Those are repo settings read from the default
+          # branch, so they cannot be satisfied from a pull request branch — they
+          # are reported as warnings here. Everything else fails the build.
+          npx awesome-lint 2>&1 | tee lint.log || true
+          if grep '✖' lint.log | grep -qv 'remark-lint:awesome-github'; then
+            echo "::error::awesome-lint found errors in README.md"
+            exit 1
+          fi
+          if grep -q 'remark-lint:awesome-github' lint.log; then
+            echo "::warning::Repository metadata still pending: set the description and the awesome/awesome-list topics, and merge the license to the default branch."
+          fi
 
   links:
     name: Link check
