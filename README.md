@@ -1,5 +1,12 @@
 # Awesome Omarchy [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/omarchy-logo-dark.svg">
+    <img src="assets/omarchy-logo.svg" alt="Omarchy" width="420">
+  </picture>
+</p>
+
 > A curated list of resources for Omarchy, the beautiful, modern and opinionated Linux distribution by DHH.
 
 Omarchy is an omakase distribution built on [Arch Linux](https://archlinux.org/), the [Hyprland](https://hypr.land/) tiling compositor and the [Quickshell](https://quickshell.org/) desktop toolkit. It installs from its own ISO in a few minutes, encrypts the disk by default, and ships a complete keyboard-driven desktop: a unified menu on `Super + Space`, 22 themes that restyle everything from the terminal to the lock screen, and a full set of developer tools out of the box.
@@ -255,3 +262,5 @@ Omarchy ships 22 themes that restyle the desktop, terminal, Neovim, Chromium, bt
 ## Contributing
 
 Contributions are welcome. Read the [contribution guidelines](CONTRIBUTING.md) first.
+
+*The Omarchy wordmark above belongs to the Omarchy project and is used here to identify it. This list is released under [CC0-1.0](LICENSE).*
